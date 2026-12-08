@@ -1,0 +1,16 @@
+{
+  "name": "Apostila de Programação",
+  "short_name": "Apostila",
+  "description": "Apostila de programação com código que roda dentro do app: Python, JavaScript, HTML, CSS e SQL.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#2643a8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

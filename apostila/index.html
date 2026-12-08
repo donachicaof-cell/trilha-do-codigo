@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apostila de Programação</title>
+<meta name="description" content="Apostila de programação do zero até mexer num sistema de câmeras com IA: Python, Git, vídeo, HTML, CSS, JavaScript, APIs, SQL, detecção de objetos, Linux, redes e segurança. Com código que roda dentro do app.">
+<meta name="theme-color" content="#2643a8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apostila">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;700;800&family=Lexend:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>
+  // aplica tema e letra antes de desenhar a página (evita piscar)
+  (function () {
+    var c = {}; try { c = JSON.parse(localStorage.getItem('ap.cfg')) || {}; } catch (e) {}
+    var t = c.tema || 'auto';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    var r = document.documentElement; r.setAttribute('data-tema', t);
+    if (c.tam) r.style.setProperty('--fs', c.tam + 'px');
+  })();
+</script>
+</head>
+<body>
+<header class="barra">
+  <button id="b-sumario" aria-label="Abrir o sumário" aria-controls="sumario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <button id="b-titulo" class="barra-titulo" aria-label="Voltar ao topo">Apostila de Programação</button>
+  <button id="b-busca" aria-label="Buscar na apostila" aria-controls="busca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  </button>
+  <button id="b-ajustes" class="aa" aria-label="Aparência: letra e tema" aria-controls="ajustes">Aa</button>
+</header>
+<div class="prog-leitura" aria-hidden="true"><i></i></div>
+
+<main id="conteudo" class="leitura" tabindex="-1"><p class="carregando">Carregando a apostila…</p></main>
+
+<div id="veu" class="veu" hidden></div>
+
+<nav id="sumario" class="gaveta" aria-label="Sumário" hidden>
+  <div class="gaveta-cab"><h2>Sumário</h2><button class="fechar" aria-label="Fechar">×</button></div>
+  <div id="sum-lista"></div>
+</nav>
+
+<div id="busca" class="folha folha-topo" role="dialog" aria-label="Buscar" hidden>
+  <div class="busca-campo">
+    <input id="busca-txt" type="search" placeholder="Buscar palavra ou assunto…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <button class="fechar" aria-label="Fechar">×</button>
+  </div>
+  <ul id="resultados" class="resultados"></ul>
+</div>
+
+<div id="ajustes" class="folha" role="dialog" aria-label="Aparência e ajustes" hidden>
+  <div class="folha-cab"><h2>Aparência</h2><button class="fechar" aria-label="Fechar">×</button></div>
+  <section>
+    <h3>Tamanho da letra</h3>
+    <div class="passo">
+      <button class="chip" data-tam="-1" aria-label="Diminuir a letra">A−</button>
+      <output id="tam-v">18</output>
+      <button class="chip" data-tam="1" aria-label="Aumentar a letra">A+</button>
+    </div>
+    <h3>Tema</h3>
+    <div class="chips" id="aj-tema"></div>
+    <h3>Tipo de letra</h3>
+    <div class="chips" id="aj-fonte"></div>
+    <h3>Espaço entre as linhas</h3>
+    <div class="chips" id="aj-esp"></div>
+    <h3>Código comprido</h3>
+    <div class="chips" id="aj-quebra"></div>
+    <p class="amostra">Programar é dar instruções claras ao computador. <code style="font-family:var(--mono)">print("Olá!")</code></p>
+  </section>
+  <section>
+    <h3>Python dentro do app</h3>
+    <p id="py-estado">O Python ainda não foi carregado.</p>
+    <div class="botoes">
+      <button class="bt" id="py-baixar">Baixar agora (para usar sem internet)</button>
+      <button class="bt" id="py-reiniciar">Reiniciar Python e banco</button>
+    </div>
+  </section>
+  <section>
+    <h3>Fixar na tela inicial</h3>
+    <p><strong>iPhone:</strong> abra no Safari, toque em <strong>Compartilhar</strong> (quadrado com seta para cima) e em <strong>Adicionar à Tela de Início</strong>.</p>
+    <p><strong>Android:</strong> no Chrome, toque no menu <strong>⋮</strong> e em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+  </section>
+  <section>
+    <h3>Progresso</h3>
+    <p>Fica guardado só neste aparelho.</p>
+    <button class="bt" id="zerar">Apagar meu progresso</button>
+  </section>
+</div>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
