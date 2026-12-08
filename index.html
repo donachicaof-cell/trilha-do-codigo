@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha do Código</title>
+<meta name="claude:search" content="Jogo para aprender programação do zero no celular, com uma trilha de fases do fácil ao avançado: lógica, fluxogramas, teste de mesa e Portugol (estilo VisuAlg), depois JavaScript e conceitos de nível sênior. O jogador lê lições curtas, prevê saídas, monta código, digita programas que são corrigidos por testes automáticos e ganha estrelas e XP. Visual de caderno quadriculado com caneta azul e marca-texto amarelo, com laboratório de código e glossário. Parecido com Duolingo para programação.">
+<meta name="theme-color" content="#2643a8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trilha Código">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lúdico e encorajador, como um caderno de exercícios de um bom professor.
+   IDEA: o caderno quadriculado do estudante — trilha desenhada a caneta azul, acertos com marca-texto.
+   PICTURE: a própria trilha de fases em zigue-zague sobre o papel quadriculado; à noite vira lousa.
+   COLOUR+TYPE: azul caneta BIC dominante, papel, marca-texto amarelo como acento, vermelho de correção. Fredoka + Nunito + JetBrains Mono.
+   LAYOUT: faixa azul com progresso e "Continuar", trilha centralizada até 640px, barra de abas fixa embaixo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f7f1,#1d2a23);--grid:light-dark(rgba(38,67,168,.08),rgba(255,255,255,.045));
+--ink:light-dark(#151f4a,#eeeee3);--soft:light-dark(#566086,#b4bcae);--blue:light-dark(#2643a8,#2b4a3c);--blueInk:light-dark(#2643a8,#9bb6ff);
+--card:light-dark(#fff,#24342b);--line:light-dark(#d8dbe8,#3a4c41);--hl:light-dark(#ffe14d,#f2d95c);--onhl:#1a1a1a;
+--red:light-dark(#cf2338,#ff8590);--ok:light-dark(#1b8048,#79dea4);--codebg:light-dark(#eef1fb,#17221c);
+--k:light-dark(#2643a8,#9bb6ff);--s:light-dark(#b3245c,#ffa3c2);--n:light-dark(#9a5300,#ffcf70);--c:light-dark(#7a809a,#87958b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+code,pre,textarea.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 26px}
+.top .in{max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand h1{font-size:26px;display:flex;align-items:center;gap:10px}
+.gear{background:rgba(255,255,255,.14);border:0;border-radius:12px;width:44px;height:44px;display:grid;place-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bar{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hl);border-radius:99px;transition:width .6s}
+.prog{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;opacity:.9}
+.cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.big{background:var(--hl);color:var(--onhl);border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:17px;min-height:50px;box-shadow:0 4px 0 rgba(0,0,0,.25);display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.big.w{width:100%}
+.ghost{background:transparent;border:2px solid currentColor;border-radius:14px;padding:11px 16px;font-weight:800;min-height:48px}
+.top .cta .big{flex:1 1 220px;text-align:left;justify-content:flex-start}
+.top .cta .ghost{flex:0 1 auto;color:#fff}
+.cta small{display:block;font-weight:600;font-size:13px;opacity:.8}
+</style>
+<header class="top" id="topo">
+  <div class="in">
+    <div class="brand">
+      <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#ffe14d"/><path d="M12 10l-5 6 5 6M20 10l5 6-5 6" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Trilha do Código</h1>
+      <button class="gear" id="btnCfg" aria-label="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="prog"><span id="progTxt">Progresso</span><span id="progPct">0%</span></div>
+    <div class="bar"><i id="progBar" style="width:0"></i></div>
+    <div class="cta"><button class="big" id="btnCont">Começar</button><button class="ghost" id="btnRev">Revisão relâmpago</button></div>
+  </div>
+</header>
+
+<style>
+.view{max-width:640px;margin:0 auto;padding:8px max(4vw,14px) 30px}
+.view[hidden]{display:none}
+.day{margin-top:26px}
+.dayh{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;position:sticky;top:8px;z-index:3;box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.dayn{flex:none;width:52px;height:52px;border-radius:14px;background:var(--blueInk);color:var(--bg);display:grid;place-items:center;font:700 13px/1.05 Fredoka,Nunito,system-ui,sans-serif;text-align:center}
+.dayn b{font-size:22px;display:block}
+.dayh h2{font-size:20px}
+.dayh p{margin:2px 0 0;color:var(--soft);font-size:14px;line-height:1.35}
+.dayh .mini{font-size:13px;font-weight:800;color:var(--blueInk);white-space:nowrap;margin-left:auto}
+.path{display:flex;flex-direction:column;align-items:center;padding:18px 0 6px}
+.stop{display:flex;flex-direction:column;align-items:center;width:150px;transform:translateX(calc(var(--x)*1px));margin:4px 0}
+.node{width:66px;height:66px;border-radius:50%;border:3px dashed var(--line);background:var(--card);display:grid;place-items:center;font:700 22px Fredoka,Nunito,system-ui,sans-serif;color:var(--soft);position:relative}
+.node.on{border:3px solid var(--ink);background:var(--hl);color:var(--onhl);box-shadow:0 5px 0 var(--ink)}
+.node.on::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--hl);animation:pulse 1.8s infinite}
+.node.ok{border:3px solid var(--blueInk);background:var(--blueInk);color:var(--bg);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.node.boss{width:80px;height:80px;border-radius:24px}
+.node:disabled{cursor:not-allowed;opacity:.75}
+@keyframes pulse{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.stop .lb{margin-top:8px;font-size:13px;line-height:1.25;text-align:center;font-weight:700}
+.stop .tp{font-size:12px;color:var(--soft);font-weight:600}
+.stars{display:flex;gap:2px;justify-content:center;margin-top:3px;height:14px}
+.stars svg{width:14px;height:14px}
+</style>
+<main class="view" id="vTrilha" aria-label="Trilha de fases"></main>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.pg h2{font-size:28px;margin:18px 0 6px}
+.pg>p.lead{color:var(--soft);margin:0 0 8px}
+.lbl{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+select,input[type=search],textarea.inp{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:46px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn2{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:800;min-height:46px}
+.console{background:#101a14;color:#e9f1e4;border-radius:14px;padding:12px 14px;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word;min-height:64px;margin:10px 0}
+.console .in{color:#ffe14d}.console .er{color:#ff9aa4}.console .mu{color:#8fa596}
+</style>
+<section class="view pg" id="vLab" hidden>
+  <h2>Laboratório</h2>
+  <p class="lead">Escreva qualquer programa, rode e veja o teste de mesa. Este é o seu caderno livre.</p>
+  <div class="row"><select id="labMode" aria-label="Linguagem"><option value="por">Portugol</option><option value="js">JavaScript</option></select><select id="labEx" aria-label="Exemplos"></select></div>
+  <div id="labEd"></div>
+  <label class="lbl" for="labIn">Entradas para o leia (uma por linha)</label>
+  <textarea class="inp mono" id="labIn" rows="3" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+  <div class="acts"><button class="big" id="labRun">Executar</button><button class="btn2" id="labTr">Teste de mesa</button><button class="btn2" id="labCopy">Copiar código</button></div>
+  <div class="console" id="labOut" aria-live="polite"><span class="mu">A saída do programa aparece aqui.</span></div>
+  <div id="labTrace"></div>
+</section>
+
+<section class="view pg" id="vManual" hidden>
+  <h2>Manual de bolso</h2>
+  <p class="lead">Todos os comandos do Portugol deste jogo, com o equivalente em JavaScript.</p>
+  <div id="manual"></div>
+</section>
+
+<section class="view pg" id="vConc" hidden>
+  <h2>Conceitos e método</h2>
+  <div id="guia"></div>
+  <h2 style="font-size:24px">Glossário</h2>
+  <input type="search" id="gBusca" placeholder="Buscar conceito (ex: recursão, API)" aria-label="Buscar conceito">
+  <dl id="glos"></dl>
+</section>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border:0;padding:8px 4px 9px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--soft)}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--blueInk)}
+.tabs button[aria-current=page] svg{background:var(--hl);border-radius:8px;color:var(--onhl)}
+</style>
+<nav class="tabs" aria-label="Seções">
+  <button data-v="vTrilha" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>Trilha</button>
+  <button data-v="vLab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Laboratório</button>
+  <button data-v="vManual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/></svg>Manual</button>
+  <button data-v="vConc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Conceitos</button>
+</nav>
+
+<style>
+#ov{position:fixed;inset:0;z-index:40;background:var(--bg);background-image:inherit;background-size:22px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#ov[hidden]{display:none}
+.ovh{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,12px) 12px;display:flex;gap:12px;align-items:center}
+.ovh button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:12px;width:44px;height:44px;flex:none;font-size:22px}
+.ovh small{opacity:.85;font-weight:700;font-size:13px}
+.ovh h2{font-size:20px}
+.ovb{max-width:680px;margin:0 auto;padding:16px max(4vw,14px) calc(120px + env(safe-area-inset-bottom))}
+.lesson{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:6px 18px;font-size:17px}
+.lesson p,.enun p{margin:12px 0}
+.lesson ul,.lesson ol,.enun ul{padding-left:22px}
+.lesson li{margin:4px 0}
+code{background:var(--codebg);border-radius:6px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
+pre.code{background:var(--codebg);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55;margin:12px 0;border-left:4px solid var(--blueInk)}
+i.k,i.s,i.n,i.c{font-style:normal}.k{color:var(--k);font-weight:600}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c)}
+details.rev{margin-bottom:14px}details.rev summary{font-weight:800;color:var(--blueInk);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.enun{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:4px 16px;box-shadow:4px 4px 0 var(--hl);margin-bottom:14px}
+.qn{color:var(--soft);font-weight:800;font-size:14px;margin:6px 0}
+.qq{font-size:22px;margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:54px;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card));text-decoration:line-through}
+.exp{border-radius:14px;padding:14px 16px;margin-top:14px}
+.exp.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:2px solid var(--ok)}
+.exp.no{background:color-mix(in srgb,var(--red) 10%,var(--card));border:2px solid var(--red)}
+.exp .big{margin-top:12px;width:100%}
+</style>
+<style>
+.ed{display:flex;background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-top:8px}
+.gut{flex:none;padding:12px 6px 12px 8px;text-align:right;color:var(--soft);font:14px/1.6 "JetBrains Mono",monospace;user-select:none;background:var(--codebg);min-width:34px}
+.gut span{display:block}.gut span.bad{color:#fff;background:var(--red);border-radius:4px}
+.ed textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font:16px/1.6 "JetBrains Mono",monospace;padding:12px 10px;white-space:pre;overflow-x:auto;overflow-y:hidden;min-height:160px;tab-size:3}
+.ed .gut{font-size:16px}
+.tb{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.tb button{flex:none;min-width:44px;min-height:40px;border:2px solid var(--line);background:var(--card);border-radius:10px;font:600 15px "JetBrains Mono",monospace;padding:0 10px}
+.tb button.sn{background:var(--codebg);color:var(--blueInk);font-family:Nunito,system-ui,sans-serif;font-weight:800}
+.err{background:color-mix(in srgb,var(--red) 10%,var(--card));border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin:12px 0}
+.err b{color:var(--red)}
+.tests{display:grid;gap:10px;margin:12px 0}
+.tst{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.tst.ok{border-color:var(--ok)}.tst.no{border-color:var(--red)}
+.tst h4{margin:0 0 6px;font:800 14px Nunito,system-ui,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.tst .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tst pre{margin:2px 0 0;background:var(--codebg);border-radius:8px;padding:6px 8px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto}
+.tst small{font-weight:800;color:var(--soft)}
+table.tr{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;background:var(--card);border-radius:12px;overflow:hidden}
+table.tr th,table.tr td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.tr td:first-child,table.tr th:first-child{text-align:right;width:4em;color:var(--soft)}
+table.tr td{font-family:"JetBrains Mono",monospace}
+</style>
+<style>
+.pool,.ans{display:grid;gap:8px;min-height:60px;border-radius:14px;padding:10px}
+.ans{background:var(--card);border:2px dashed var(--blueInk);margin-bottom:12px}
+.pool{background:var(--codebg)}
+.ln{text-align:left;font:14px "JetBrains Mono",monospace;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;white-space:pre;overflow-x:auto;box-shadow:0 2px 0 var(--line)}
+.ans .ln{display:flex;gap:10px}.ans .ln em{font-style:normal;color:var(--soft);flex:none;width:1.6em;text-align:right}
+.ln.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.empty{color:var(--soft);font-size:14px;text-align:center;padding:8px}
+.fc{display:flex;flex-direction:column;align-items:center}
+.sh{background:var(--card);border:2.5px solid var(--ink);padding:10px 16px;font-weight:800;font-size:14px;text-align:center;max-width:220px}
+.sh.o{border-radius:999px;background:var(--hl);color:var(--onhl);padding:8px 26px}
+.sh.io{transform:skewX(-14deg)}.sh.io span{display:inline-block;transform:skewX(14deg)}
+.sh.dia{border:0;background:var(--ink);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:26px 40px;color:var(--bg)}
+.arr{width:2.5px;height:22px;background:var(--ink);position:relative;flex:none}
+.arr::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.br{display:grid;grid-template-columns:1fr 1fr;margin-top:6px;width:100%}
+.br .col{display:flex;flex-direction:column;align-items:center;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:0 6px}
+.br .col::after{content:"";flex:1;width:2.5px;min-height:12px;background:var(--ink)}
+.br .sh{max-width:88%}
+.br .lab{font-size:13px;margin:4px 0 2px;color:var(--blueInk)}
+.fcw{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 10px;margin-bottom:16px}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:4px solid var(--hl);border-radius:24px 24px 0 0;padding:20px max(5vw,18px) calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);text-align:center;animation:up .35s ease-out}
+#sheet[hidden]{display:none}
+@keyframes up{from{transform:translateY(100%)}}
+#sheet .bigstars{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+#sheet .bigstars svg{width:44px;height:44px}
+#sheet h3{font-size:26px}
+#sheet .acts{justify-content:center}
+dl#glos dt{font:700 18px Fredoka,Nunito,system-ui,sans-serif;margin-top:16px}dl#glos dd{margin:4px 0 0;color:var(--soft)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .card{max-width:420px;width:100%}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-weight:700}
+.tog input{width:24px;height:24px}
+.manh{font:700 20px Fredoka,Nunito,system-ui,sans-serif;margin:22px 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two small{font-weight:800;color:var(--soft)}
+.two pre.code{margin:4px 0;font-size:13px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.tst .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ov" hidden aria-modal="true" role="dialog">
+  <header class="ovh"><button id="ovBack" aria-label="Voltar">←</button><div><small id="ovKick"></small><h2 id="ovTitle"></h2></div></header>
+  <div class="ovb" id="ovBody"></div>
+</section>
+<div id="sheet" hidden></div>
+
+<div class="modal" id="cfg" hidden>
+  <div class="card">
+    <h3 style="font-size:22px;margin-bottom:8px">Configurações</h3>
+    <label class="tog">Desbloquear todas as fases<input type="checkbox" id="cfgAll"></label>
+    <p style="color:var(--soft);font-size:14px;margin:4px 0 12px">Útil se você já sabe o básico e quer pular para outro dia.</p>
+    <div class="acts"><button class="btn2" id="cfgReset">Zerar progresso</button><button class="big" id="cfgOk">Fechar</button></div>
+    <p id="cfgMsg" style="color:var(--red);font-weight:700;margin:0"></p>
+  </div>
+</div>
+
+<script src="js/portugol.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>
