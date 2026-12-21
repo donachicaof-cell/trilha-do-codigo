@@ -26,8 +26,10 @@ const unlocked = i => {
   return p === 0 || !!S.done[FASES[L[p - 1]].id];
 };
 const nextIdx = (t = S.track) => { const L = IDX[t]; const i = L.find(j => !S.done[FASES[j].id]); return i === undefined ? L[L.length - 1] : i; };
-const rot = n => n <= 7 ? 'Dia ' + n : n === 8 ? 'Mundo Sênior' : n === 17 ? 'Ultra' : 'Avançado ' + (n - 8);
-const badge = n => n <= 7 ? `Dia<b>${n}</b>` : n === 8 ? 'Bônus<b>★</b>' : n === 17 ? 'Ultra<b>∞</b>' : `Nível<b>A${n - 8}</b>`;
+const rot = n => 'Fase ' + n;
+const mIn = i => FASES.filter((g, j) => j < i && g.dia === FASES[i].dia).length + 1;
+const lastOfFase = i => !FASES.some((g, j) => j > i && g.dia === FASES[i].dia);
+const badge = n => `Fase<b>${n}</b>`;
 const langOf = f => f.lang || ({ js: 'js', preverjs: 'js', sql: 'sql', cmd: 'sh' }[f.tipo]) || 'por';
 
 const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z" fill="${on ? 'var(--hl)' : 'none'}" stroke="${on ? '#8a6d00' : 'var(--line)'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -231,13 +233,13 @@ function renderTop() {
   const streak = (S.streak.last === today || S.streak.last === dstr(y)) ? S.streak.n : 0;
   $('#stats').innerHTML = `<span class="chip">${S.xp} XP</span><span class="chip">${nivel()}</span><span class="chip">${FLAME}${streak} ${streak === 1 ? 'dia seguido' : 'dias seguidos'}</span><span class="chip">${stars}/${FASES.length * 3} estrelas</span>`;
   $$('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === S.track ? 'true' : 'false'));
-  $('#segB').textContent = `${IDX.b.filter(i => S.done[FASES[i].id]).length}/${IDX.b.length} fases`;
-  $('#segA').textContent = `${IDX.a.filter(i => S.done[FASES[i].id]).length}/${IDX.a.length} fases`;
-  $('#progTxt').textContent = `${S.track === 'b' ? 'Trilha básica' : 'Trilha avançada'}: ${done} de ${L.length} fases`;
+  $('#segB').textContent = `${IDX.b.filter(i => S.done[FASES[i].id]).length}/${IDX.b.length} missões`;
+  $('#segA').textContent = `${IDX.a.filter(i => S.done[FASES[i].id]).length}/${IDX.a.length} missões`;
+  $('#progTxt').textContent = `${S.track === 'b' ? 'Trilha básica' : 'Trilha avançada'}: ${done} de ${L.length} missões`;
   $('#progPct').textContent = pct + '%';
   $('#progBar').style.width = pct + '%';
   const i = nextIdx(), f = FASES[i];
-  $('#btnCont').innerHTML = done === L.length ? `<span>Trilha completa!<small>Refaça qualquer fase para treinar</small></span>` : `<span>${done ? 'Continuar' : 'Começar'}<small>${esc(rot(f.dia))} · ${esc(f.titulo)}</small></span>`;
+  $('#btnCont').innerHTML = done === L.length ? `<span>Trilha completa!<small>Refaça qualquer missão para treinar</small></span>` : `<span>${done ? 'Continuar' : 'Começar'}<small>${esc(rot(f.dia))} · Missão ${mIn(i)} · ${esc(f.titulo)}</small></span>`;
 }
 const ZZ = [0, 55, 85, 55, 0, -55, -85, -55];
 function renderTrilha() {
@@ -251,7 +253,7 @@ function renderTrilha() {
     h += `<section class="day" aria-label="${esc(rot(d.n))}"><div class="dayh"><div class="dayn">${badge(d.n)}</div><div><h2>${esc(d.nome)}</h2><p>${esc(d.sub)}</p></div><span class="mini">${ok}/${fs.length}</span></div><div class="path">`;
     for (const [f, i] of fs) {
       const st = S.done[f.id] || 0, un2 = unlocked(i), on = un2 && !st && i === nx;
-      h += `<div class="stop" style="--x:${ZZ[k++ % 8]}"><button class="node${st ? ' ok' : ''}${on ? ' on' : ''}${f.chefe ? ' boss' : ''}" data-i="${i}" ${un2 ? '' : 'disabled'} aria-label="Fase ${posIn(i) + 1}: ${esc(f.titulo)}${un2 ? '' : ' (bloqueada)'}">${un2 ? (f.chefe ? '★' : posIn(i) + 1) : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</button>
+      h += `<div class="stop" style="--x:${ZZ[k++ % 8]}"><button class="node${st ? ' ok' : ''}${on ? ' on' : ''}${f.chefe ? ' boss' : ''}" data-i="${i}" ${un2 ? '' : 'disabled'} aria-label="Missão ${mIn(i)}: ${esc(f.titulo)}${un2 ? '' : ' (bloqueada)'}">${un2 ? (f.chefe ? '★' : mIn(i)) : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</button>
       <div class="stars">${st ? [1, 2, 3].map(s => STAR(s <= st)).join('') : ''}</div><div class="lb">${esc(f.titulo)}</div><div class="tp">${f.chefe ? 'Chefão · ' : ''}${TIPO[f.tipo]}</div></div>`;
     }
     h += `</div></section>`;
@@ -272,21 +274,104 @@ const refresh = () => { renderTop(); renderTrilha(); };
 /* ---------- fase ---------- */
 let cur = null;
 const ov = $('#ov'), ob = $('#ovBody'), sheet = $('#sheet');
-function openFase(i) {
+function openFase(i, direto) {
   const f = FASES[i]; cur = { i, f, att: 0, hint: false, sol: false };
-  $('#ovKick').textContent = `${rot(f.dia)} · Fase ${posIn(i) + 1} · ${f.chefe ? 'Chefão' : TIPO[f.tipo]}`;
+  $('#ovKick').textContent = `${rot(f.dia)} · Missão ${mIn(i)} · ${f.chefe ? 'Chefão' : TIPO[f.tipo]}`;
   $('#ovTitle').textContent = f.titulo;
   sheet.hidden = true;
-  ob.innerHTML = `<article class="lesson">${md(f.licao, langOf(f))}</article><div style="margin-top:16px"><button class="big w" id="goCh">Começar o desafio</button></div>`;
-  $('#goCh').onclick = challenge;
   ov.hidden = false; ov.scrollTop = 0; document.body.classList.add('lock');
+  if (direto || !AULAS[f.id]) {
+    if (!AULAS[f.id]) { ob.innerHTML = `<article class="lesson">${md(f.licao, langOf(f))}</article><div style="margin-top:16px"><button class="big w" id="goCh">Começar a missão</button></div>`; $('#goCh').onclick = challenge; }
+    else challenge();
+    return;
+  }
+  aula(f);
+}
+
+/* ---------- aula em passos (pré-teste, ideia, explicação, exemplo resolvido, erro comum, checagem, resumo) ---------- */
+const AULAS = TRILHA.AULAS || {};
+function pedacos(licao) {
+  const un = [];
+  String(licao || '').trim().split(/(~~~\w*\n?[\s\S]*?~~~)/).forEach((p, k) => {
+    if (k % 2) un.push({ t: p, code: true });
+    else p.split(/\n\s*\n/).forEach(x => { if (x.trim()) un.push({ t: x.trim(), code: false }); });
+  });
+  const cards = []; let c = [], len = 0;
+  const fecha = () => { if (c.length) cards.push(c); c = []; len = 0; };
+  for (const u of un) {
+    c.push(u); len += u.code ? 0 : u.t.length;
+    if (u.code || len > 420) fecha();
+  }
+  if (c.length) {
+    const t = c.map(u => u.t).join('');
+    if (cards.length && t.length < 140 && !c.some(u => u.code)) cards[cards.length - 1].push(...c); else cards.push(c);
+  }
+  return cards.map(cs => cs.map(u => u.t).join('\n\n'));
+}
+function mcq(q, gate) {
+  return `<h3 class="qq">${inl(q[0])}</h3><div class="opts">${q[1].map((o, j) => `<button class="opt" data-j="${j}">${inl(o)}</button>`).join('')}</div><div class="exp" hidden></div>`;
+}
+function aulaCards(f) {
+  const a = AULAS[f.id], L = a.l || langOf(f), cards = [];
+  cards.push({ t: 'Pergunta-desafio', k: 'pre', h: `<p class="aint">Chute sem medo: tentar responder antes da aula prepara o cérebro para aprender. Errar aqui não custa nada.</p>${mcq(a.p)}`, q: a.p });
+  cards.push({ t: 'A ideia em uma frase', h: `<p class="aidea">${inl(a.i)}</p><div class="analog"><b>Pense assim</b><p>${inl(a.an)}</p></div>` });
+  const ps = pedacos(f.licao);
+  ps.forEach((p, k) => cards.push({ t: ps.length > 1 ? `Explicação ${k + 1} de ${ps.length}` : 'Explicação', h: `<div class="lesson">${md(p, langOf(f))}</div>` }));
+  cards.push({ t: 'Exemplo resolvido', h: `<p class="aint">Acompanhe cada etapa: <b>${inl(a.ex[0])}</b></p><ol class="sg">${a.ex[1].map(([l, c]) => `<li><b class="sgl">${inl(l)}</b><div>${md(c, L)}</div></li>`).join('')}</ol>` });
+  cards.push({ t: 'Erro comum', h: `<p class="aint">Quase todo mundo erra isto no começo. Compare:</p><p class="tag bad">✗ Errado</p><pre class="code cbad">${hl(a.er[0], L)}</pre><p class="tag good">✓ Certo</p><pre class="code cgood">${hl(a.er[1], L)}</pre><div class="analog"><b>Por quê?</b><p>${inl(a.er[2])}</p></div>` });
+  a.c.forEach((q, k) => cards.push({ t: a.c.length > 1 ? `Checagem ${k + 1} de ${a.c.length}` : 'Checagem rápida', k: 'chk', h: `<p class="aint">Responda certo para continuar.</p>${mcq(q)}`, q }));
+  cards.push({ t: 'Resumo', k: 'fim', h: `<div class="resumo"><b>Guarde isto</b><ul>${a.r.map(x => `<li>${inl(x)}</li>`).join('')}</ul></div><p class="aint">Agora é com você: na missão, você vai aplicar exatamente isso.</p>` });
+  return cards;
+}
+function aula(f) {
+  const cards = aulaCards(f); let k = 0; const ok = new Set();
+  const draw = () => {
+    const c = cards[k], gated = (c.k === 'pre' || c.k === 'chk') && !ok.has(k);
+    ob.innerHTML = `<div class="aula"><div class="aprog"><i style="width:${Math.round((k + 1) / cards.length * 100)}%"></i></div>
+      <p class="qn">Aula · passo ${k + 1} de ${cards.length} · ${esc(c.t)}</p><div class="acard">${c.h}</div>
+      <div class="anav">${k ? '<button class="btn2" id="aBack">Voltar</button>' : ''}<button class="big" id="aNext" ${gated ? 'disabled' : ''}>${c.k === 'fim' ? 'Começar a missão' : 'Continuar'}</button></div>
+      ${S.done[f.id] && c.k !== 'fim' ? '<button class="skip" id="aSkip">Já fiz esta missão: ir direto para ela</button>' : ''}</div>`;
+    ov.scrollTop = 0;
+    if ($('#aBack')) $('#aBack').onclick = () => { k--; draw(); };
+    $('#aNext').onclick = () => { if (c.k === 'fim') challenge(); else { k++; draw(); } };
+    if ($('#aSkip')) $('#aSkip').onclick = challenge;
+    if (c.q) {
+      const q = c.q, ex = $('.exp', ob);
+      if (ok.has(k)) { $$('.opt', ob).forEach((b, j) => { b.disabled = true; if (j === q[2]) b.classList.add('ok'); }); ex.hidden = false; ex.className = 'exp ok'; ex.innerHTML = inl(q[3]); }
+      $$('.opt', ob).forEach(b => b.onclick = () => {
+        const j = +b.dataset.j; ex.hidden = false;
+        if (j === q[2] || c.k === 'pre') {
+          $$('.opt', ob).forEach((x, i2) => { x.disabled = true; if (i2 === q[2]) x.classList.add('ok'); });
+          if (j !== q[2]) b.classList.add('no');
+          ex.className = 'exp ' + (j === q[2] ? 'ok' : 'no');
+          ex.innerHTML = `<b>${j === q[2] ? 'Isso!' : 'Boa tentativa.'}</b> ${j === q[2] ? '' : 'A resposta é a destacada em verde. '}${inl(q[3])}`;
+          ok.add(k); $('#aNext').disabled = false; ex.scrollIntoView({ block: 'nearest' });
+        } else { b.classList.add('no'); b.disabled = true; ex.className = 'exp no'; ex.innerHTML = '<b>Ainda não.</b> Volte uma tela se precisar e tente outra opção.'; }
+      });
+    }
+  };
+  // deslizar para os lados troca de passo
+  let x0 = null;
+  ob.ontouchstart = e => { x0 = $('.aula', ob) && e.touches.length === 1 && !e.target.closest('pre,.scroll') ? [e.touches[0].clientX, e.touches[0].clientY] : null; };
+  ob.ontouchend = e => {
+    if (!x0 || !$('.aula', ob)) return; const t = e.changedTouches[0], dx = t.clientX - x0[0], dy = t.clientY - x0[1]; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .6) return;
+    if (dx < 0 && !$('#aNext').disabled && cards[k].k !== 'fim') { k++; draw(); } else if (dx > 0 && k) { k--; draw(); }
+  };
+  draw();
+}
+function revisao(f) {
+  const a = AULAS[f.id];
+  if (!a) return `<details class="rev"><summary>Rever a lição</summary><div class="lesson">${md(f.licao, langOf(f))}</div></details>`;
+  const L = a.l || langOf(f);
+  return `<details class="rev"><summary>Rever a aula</summary><div class="resumo"><b>Resumo</b><ul>${a.r.map(x => `<li>${inl(x)}</li>`).join('')}</ul></div><p class="lbl">Exemplo resolvido: ${inl(a.ex[0])}</p><ol class="sg">${a.ex[1].map(([l, c]) => `<li><b class="sgl">${inl(l)}</b><div>${md(c, L)}</div></li>`).join('')}</ol><p class="lbl">Explicação completa</p><div class="lesson">${md(f.licao, langOf(f))}</div></details>`;
 }
 function closeFase() { ov.hidden = true; sheet.hidden = true; document.body.classList.remove('lock'); cur = null; refresh(); }
 $('#ovBack').onclick = closeFase;
 
 function challenge() {
   const f = cur.f; ov.scrollTop = 0;
-  const rev = `<details class="rev"><summary>Rever a lição</summary><div class="lesson">${md(f.licao, langOf(f))}</div></details>`;
+  const rev = revisao(f);
   if (f.tipo === 'quiz' || f.tipo === 'fluxo') {
     ob.innerHTML = rev + (f.chart ? `<div class="fcw">${chart(f.chart)}</div>` : '') + '<div id="qz"></div>';
     quiz($('#qz'), f.qs, (first, n) => complete(n - first === 0 ? 3 : n - first === 1 ? 2 : 1));
@@ -385,7 +470,7 @@ function codeChallenge(rev) {
     const semCom = lang === 'js' ? stripComments(code) : code;
     const proib = (f.proibido || []).find(x => semCom.includes(x));
     if (proib) { res.innerHTML = `<div class="err"><b>Regra do desafio</b><br>Neste desafio não vale usar <code>${esc(proib)}</code>. A ideia é você construir isso na mão.</div>`; return; }
-    if (f.req && !f.req.every(r => strip(code).includes(r))) { res.innerHTML = `<div class="err"><b>Falta uma parte</b><br>Este desafio pede que você crie uma <code>${f.req.join(', ')}</code>. É o objetivo da fase!</div>`; return; }
+    if (f.req && !f.req.every(r => strip(code).includes(r))) { res.innerHTML = `<div class="err"><b>Falta uma parte</b><br>Este desafio pede que você crie uma <code>${f.req.join(', ')}</code>. É o objetivo da missão!</div>`; return; }
     if (f.exige && !f.exige.re.test(code)) { res.innerHTML = `<div class="err"><b>Falta uma parte</b><br>${esc(f.exige.msg)}</div>`; return; }
     const ok = lang === 'js' ? await testJS(code, f, res, ed) : lang === 'sql' ? testSQL(code, f, res, ed) : testPor(code, f, res, ed);
     res.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -492,8 +577,8 @@ function complete(stars) {
     17: 'Você construiu uma linguagem de programação. Poucos programadores fizeram isso.'
   };
   const msg = f.chefe ? (BOSS[f.dia] || 'Chefão vencido!') : ['Bom começo.', 'Muito bem!', 'Perfeito!'][stars - 1];
-  const title = last ? (trackOf(f) === 'b' ? 'Trilha básica concluída!' : 'Trilha avançada concluída!') : 'Fase concluída!';
-  const btn = !last ? '<button class="big" id="sNext">Próxima fase</button>' : trackOf(f) === 'b' ? '<button class="big" id="sAdv">Começar a Trilha Avançada</button>' : '<button class="big" id="sConc">Ver próximos passos</button>';
+  const title = last ? (trackOf(f) === 'b' ? 'Trilha básica concluída!' : 'Trilha avançada concluída!') : lastOfFase(cur.i) ? `Fase ${f.dia} concluída!` : 'Missão concluída!';
+  const btn = !last ? `<button class="big" id="sNext">${lastOfFase(cur.i) ? 'Começar a Fase ' + (f.dia + 1) : 'Próxima missão'}</button>` : trackOf(f) === 'b' ? '<button class="big" id="sAdv">Começar a Trilha Avançada</button>' : '<button class="big" id="sConc">Ver próximos passos</button>';
   sheet.innerHTML = `<div class="bigstars">${[1, 2, 3].map(s => STAR(s <= stars)).join('')}</div><h3>${title}</h3><p style="margin:6px 0">${esc(msg)}${dx ? ` <b>+${dx} XP</b>` : ''}</p><div class="acts">${btn}<button class="btn2" id="sStay">Ficar aqui</button><button class="btn2" id="sMap">Trilha</button></div>`;
   sheet.hidden = false;
   if ($('#sNext')) $('#sNext').onclick = () => openFase(nx);
@@ -714,9 +799,10 @@ $('#manual').innerHTML = `<h3 class="manh" id="m1">Portugol ↔ JavaScript</h3>`
 $('#guia').innerHTML = `<div class="lesson">${md(`**Seja realista com você:** em uma semana dá para aprender a **programar de verdade**: lógica, Portugol e os primeiros programas em JavaScript. Chegar a **sênior** é outra escala, que normalmente leva anos de projetos reais, trabalho em equipe e problemas resolvidos. Estas trilhas entregam a base, as ferramentas e o mapa.
 
 **Duas trilhas:**
-- **Básica** (${IDX.b.length} fases): 7 dias + Mundo Sênior. Um dia por dia, de 1 a 2 horas.
-- **Avançada** (${IDX.a.length} fases): 9 níveis, do Portugol avançado ao Ultra (compiladores). Um nível a cada 2 ou 3 dias, cerca de 4 semanas.`)}</div>
-<h3 class="manh">Como este jogo te ensina (e por quê)</h3><div class="lesson">${md(`- **Exemplo antes do exercício**: cada fase começa com uma lição curta e um exemplo resolvido. Combinar exemplos resolvidos com problemas funciona melhor do que só exemplos ou só problemas.
+- **Básica**: Fases 1 a 8, com ${IDX.b.length} missões. Ritmo sugerido: uma fase por dia, de 1 a 2 horas (a Fase 8 é o Mundo Sênior).
+- **Avançada**: Fases 9 a 17, com ${IDX.a.length} missões, do Portugol avançado aos compiladores. Uma fase a cada 2 ou 3 dias, cerca de 4 semanas.
+- **Cada missão começa com uma aula em passos**: pergunta-desafio, ideia + analogia, explicação em pedaços, exemplo resolvido, erro comum, checagem e resumo. Só depois vem a prática.`)}</div>
+<h3 class="manh">Como este jogo te ensina (e por quê)</h3><div class="lesson">${md(`- **Exemplo antes do exercício**: cada missão começa com uma aula em passos e um exemplo resolvido. Combinar exemplos resolvidos com problemas funciona melhor do que só exemplos ou só problemas.
 - **PRIMM** (Prever, Rodar, Investigar, Modificar, Criar): você **lê e prevê** código antes de escrever. O botão "Modificar no Laboratório" fecha o ciclo.
 - **Problemas de Parsons**: montar linhas embaralhadas foca na lógica sem a barreira da digitação. É uma ponte entre ler e escrever do zero.
 - **Teste de mesa**: a ferramenta manual mais importante. O Laboratório mostra a tabela de variáveis passo a passo.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trilha do Código</title>
-<meta name="claude:search" content="Jogo para aprender programação do zero até o nível avançado no celular, com duas trilhas de fases: a básica (lógica, fluxogramas, teste de mesa, Portugol estilo VisuAlg e JavaScript) e a avançada (estruturas de dados, algoritmos, código assíncrono, SQL, terminal e Git, arquitetura, segurança e compiladores). O jogador lê lições curtas, prevê saídas, monta código, digita programas corrigidos por testes automáticos e ganha estrelas e XP. Visual de caderno quadriculado com caneta azul e marca-texto amarelo, com laboratório de código, manual e glossário. Parecido com Duolingo para programação.">
+<meta name="claude:search" content="Jogo para aprender programação do zero até o nível avançado no celular, com 17 fases divididas em missões, em duas trilhas: a básica (lógica, fluxogramas, teste de mesa, Portugol estilo VisuAlg e JavaScript) e a avançada (estruturas de dados, algoritmos, código assíncrono, SQL, terminal e Git, arquitetura, segurança e compiladores). Cada missão começa com uma aula em passos (pergunta-desafio, analogia, exemplo resolvido, erro comum e checagem); depois o jogador prevê saídas, monta código, digita programas corrigidos por testes automáticos e ganha estrelas e XP. Visual de caderno quadriculado com caneta azul e marca-texto amarelo, com laboratório de código, manual e glossário. Parecido com Duolingo para programação.">
 <meta name="theme-color" content="#2643a8">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -33,6 +33,21 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
 :focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.aula{max-width:640px;margin:0 auto}
+.aprog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 10px}.aprog i{display:block;height:100%;background:var(--hl);transition:width .35s}
+.acard{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--hl);font-size:17px}
+.acard .lesson{border:0;padding:0;background:none}
+.aint{color:var(--soft);margin:4px 0 12px}
+.aidea{font:600 21px/1.4 Fredoka,Nunito,system-ui,sans-serif;margin:6px 0 14px}
+.analog,.resumo{background:var(--codebg);border-left:5px solid var(--hl);border-radius:12px;padding:10px 14px;margin:12px 0}.analog p{margin:6px 0 0}.resumo ul{margin:8px 0 4px;padding-left:22px}.resumo li{margin:6px 0}
+ol.sg{list-style:none;counter-reset:sg;padding:0;margin:0}ol.sg>li{counter-increment:sg;position:relative;padding:0 0 10px 44px;margin-bottom:8px;border-bottom:1px dashed var(--line)}ol.sg>li:last-child{border-bottom:0}
+ol.sg>li::before{content:counter(sg);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blueInk);color:var(--bg);display:grid;place-items:center;font:700 16px Fredoka,Nunito,system-ui,sans-serif}
+.sgl{display:block;margin:4px 0 4px}ol.sg p{margin:4px 0}
+.tag{font-weight:800;margin:12px 0 4px}.tag.bad{color:var(--red)}.tag.good{color:var(--ok)}
+pre.code.cbad{border:2px solid var(--red);border-left-width:6px;background:var(--redbg)}pre.code.cgood{border:2px solid var(--ok);border-left-width:6px;background:var(--okbg)}
+.anav{display:flex;gap:10px;margin-top:14px}.anav .big{flex:1}.anav .btn2{flex:none;min-height:50px}
+.skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--blueInk);font-weight:800;text-decoration:underline;min-height:44px}
 </style>
 </head>
 <body>
@@ -69,7 +84,7 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
       <button class="gear" id="btnCfg" aria-label="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="seg" role="tablist" aria-label="Trilhas">
-      <button role="tab" data-t="b" aria-selected="true">Trilha básica<small id="segB">7 dias + Mundo Sênior</small></button>
+      <button role="tab" data-t="b" aria-selected="true">Trilha básica<small id="segB">Fases 1 a 8</small></button>
       <button role="tab" data-t="a" aria-selected="false">Trilha avançada<small id="segA">Até o nível Ultra</small></button>
     </div>
     <div class="stats" id="stats"></div>
@@ -276,7 +291,7 @@ dl#glos dt{font:700 18px Fredoka,Nunito,system-ui,sans-serif;margin-top:16px}dl#
 <div class="modal" id="cfg" hidden>
   <div class="card">
     <h3 style="font-size:22px;margin-bottom:8px">Configurações</h3>
-    <label class="tog">Desbloquear todas as fases<input type="checkbox" id="cfgAll"></label>
+    <label class="tog">Desbloquear todas as missões<input type="checkbox" id="cfgAll"></label>
     <p style="color:var(--soft);font-size:14px;margin:4px 0 12px">Útil se você já sabe parte do conteúdo e quer pular para outro nível.</p>
     <div class="acts"><button class="btn2" id="cfgReset">Zerar progresso</button><button class="big" id="cfgOk">Fechar</button></div>
     <p id="cfgMsg" style="color:var(--red);font-weight:700;margin:0"></p>
@@ -288,6 +303,11 @@ dl#glos dt{font:700 18px Fredoka,Nunito,system-ui,sans-serif;margin-top:16px}dl#
 <script src="js/conteudo.js"></script>
 <script src="js/avancado1.js"></script>
 <script src="js/avancado2.js"></script>
+<script src="js/aulas_b1.js"></script>
+<script src="js/aulas_b2.js"></script>
+<script src="js/aulas_a1.js"></script>
+<script src="js/aulas_a2.js"></script>
+<script src="js/aulas_a3.js"></script>
 <script src="js/app.js"></script>
 <script>if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 </body>
